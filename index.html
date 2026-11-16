@@ -181,7 +181,7 @@
   </div>
 </section>
 
-<!-- Qualitative Results (GIFs) -->
+<!-- Qualitative Results (Videos) -->
 <section class="section" id="qualitative-results">
   <div class="container">
     <h2 class="title is-4">Qualitative Results on Unseen Poses</h2>
@@ -193,7 +193,7 @@
       <h3 class="title is-5" style="margin-bottom: 0.75rem;">LHB Comparison (MPI PosePrior <code>ulr1d</code>)</h3>
       <figure class="image">
         <video autoplay loop muted playsinline class="teaser-video" aria-label="Animated qualitative comparison of LHB without and with ETNA entropy regularization on an unseen pose">
-          <source src="assets/img/lhb_comparison.mp4" type="video/mp4">
+          <source src="assets/img/lhb_comparison_v2.mp4" type="video/mp4">
         </video>
       </figure>
       <p class="figure-caption">
@@ -204,10 +204,12 @@
     <div class="figure-box">
       <h3 class="title is-5" style="margin-bottom: 0.75rem;">COAP Comparison</h3>
       <figure class="image">
-        <img src="assets/img/coap_comparison.gif" alt="Animated qualitative comparison of COAP without and with ETNA entropy regularization on an unseen pose">
+        <video autoplay loop muted playsinline class="teaser-video" aria-label="Animated qualitative comparison of COAP without and with ETNA entropy regularization on an unseen pose">
+          <source src="assets/img/coap_comparison%20v3.mp4" type="video/mp4">
+        </video>
       </figure>
       <p class="figure-caption">
-        <strong>Figure 4 (Paper):</strong> Meshes obtained with COAP for an unseen pose. Left: unquantized COAP (\(16\text{ MB}\), IoU \(0.87\)) and PTQ baselines (\(q = 7, 10\)). Right: COAP with entropy regularization (\(\lambda = 5\) and \(\lambda = 0.1\) at \(q = 10\)). At \(\lambda = 0.1\), ETNA halves the encoded size (\(326\text{ KB}\) vs. \(641\text{ KB}\)) while achieving higher IoU (\(0.80\) vs. \(0.78\)).
+        <strong>Figure 4 (Paper):</strong> Meshes obtained with COAP for an unseen pose. Left: COAP PTQ baselines (\(q = 7, 9, 10\)). Right: COAP with entropy regularization (\(\lambda = 5\) and \(\lambda = 0.1\) at \(q = 10\)). At \(\lambda = 0.1\), ETNA halves the encoded size (\(326\text{ KB}\) vs. \(641\text{ KB}\)) while achieving higher IoU (\(0.80\) vs. \(0.78\)).
       </p>
     </div>
   </div>
