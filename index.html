@@ -75,6 +75,9 @@
         <!-- <a class="button is-dark" href="#" target="_blank" rel="noopener">
           <span class="icon"><i class="fab fa-github"></i></span><span>Code (coming soon)</span>
         </a> -->
+        <a class="button is-info is-light" href="#interactive">
+          <span class="icon"><i class="fas fa-sliders-h"></i></span><span>Interactive Demo</span>
+        </a>
         <a class="button" href="#bibtex">
           <span class="icon"><i class="fas fa-quote-right"></i></span><span>Citation</span>
         </a>
@@ -116,6 +119,159 @@
           </div>
         </div>
         -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive Demo: PTQ vs. Entropy Regularization -->
+<section class="section" id="interactive">
+  <div class="container">
+    <h2 class="title is-4">Interactive Comparison: PTQ vs. Entropy Regularization</h2>
+    <p class="content">
+      Compare Post-Training Quantization (PTQ) and ETNA entropy regularization side-by-side across compression rates, DFaust identities, and unseen MPI PosePrior (<code>ulr1d</code>) poses. The center vertical bars show the exact range-coded weight file size (kB) starting from <code>0</code>.
+    </p>
+
+    <div class="box demo-box">
+      <div class="demo-comparison-grid">
+        <!-- Row 1: Headers -->
+        <div class="demo-method-header demo-ptq-header">
+          <span class="demo-method-title">Post-Training Quantization (PTQ)</span>
+        </div>
+
+        <div class="demo-thermo-title demo-thermo-head">File Size</div>
+
+        <div class="demo-method-header demo-etna-header">
+          <span class="demo-method-title">Entropy Regularization (ETNA)</span>
+        </div>
+
+        <!-- Row 2: Images & File Size Bars -->
+        <div class="demo-viewport demo-ptq-view" id="ptq-viewport">
+          <img id="ptq-img" src="assets/img/demo/50002/ptq-q7/0750.png" alt="PTQ render">
+        </div>
+
+        <div class="thermo-panel demo-thermo-box" aria-label="Range-coded file size comparison">
+          <div class="thermo-value is-ptq" id="ptq-size-readout">203.1 kB</div>
+          <div></div>
+          <div class="thermo-value is-etna" id="etna-size-readout">150.3 kB</div>
+
+          <div class="thermo-tube-wrap">
+            <div class="thermo-tube" id="ptq-thermo-meter" role="meter" aria-label="PTQ encoded file size" aria-valuemin="0" aria-valuemax="450" aria-valuenow="203.1" aria-valuetext="203.1 kB">
+              <div class="thermo-fill is-ptq" id="ptq-thermo-fill" style="height: 45.13%;"></div>
+            </div>
+          </div>
+
+          <div class="thermo-scale" aria-hidden="true">
+            <span class="thermo-tick" style="bottom: 100%;">450</span>
+            <span class="thermo-tick" style="bottom: 66.6667%;">300</span>
+            <span class="thermo-tick" style="bottom: 33.3333%;">150</span>
+            <span class="thermo-tick" style="bottom: 0%;">0</span>
+          </div>
+
+          <div class="thermo-tube-wrap">
+            <div class="thermo-tube" id="etna-thermo-meter" role="meter" aria-label="ETNA encoded file size" aria-valuemin="0" aria-valuemax="450" aria-valuenow="150.3" aria-valuetext="150.3 kB">
+              <div class="thermo-fill is-etna" id="etna-thermo-fill" style="height: 33.40%;"></div>
+            </div>
+          </div>
+
+          <div class="thermo-label">PTQ</div>
+          <div class="thermo-label is-unit">kB</div>
+          <div class="thermo-label">ETNA</div>
+        </div>
+
+        <div class="demo-viewport demo-etna-view" id="etna-viewport">
+          <img id="etna-img" src="assets/img/demo/50002/etna-lambda-250/0750.png" alt="ETNA render">
+        </div>
+
+        <!-- Row 3: Per-method compression sliders & delta -->
+        <div class="demo-slider-block demo-ptq-slider">
+          <div class="slider-header">
+            <label class="label" for="ptq-slider">PTQ Compression Rate</label>
+          </div>
+          <input id="ptq-slider" class="js-slider slider--classic slider--ptq" type="range" min="0" max="4" step="1" value="3">
+          <div class="slider-ticks is-ptq slider-ticks--edge-flush" data-for="ptq-slider">
+            <button type="button" class="slider-tick-btn" data-index="0" style="left: 0%;">10-bit</button>
+            <button type="button" class="slider-tick-btn" data-index="1" style="left: 25%;">9-bit</button>
+            <button type="button" class="slider-tick-btn" data-index="2" style="left: 50%;">8-bit</button>
+            <button type="button" class="slider-tick-btn is-active" data-index="3" style="left: 75%;">7-bit</button>
+            <button type="button" class="slider-tick-btn" data-index="4" style="left: 100%;">6-bit</button>
+          </div>
+        </div>
+
+        <div class="demo-size-delta is-etna-smaller" id="size-delta">ETNA 26% smaller</div>
+
+        <div class="demo-slider-block demo-etna-slider">
+          <div class="slider-header">
+            <label class="label" for="etna-slider">ETNA Compression Rate</label>
+          </div>
+          <input id="etna-slider" class="js-slider slider--classic slider--etna" type="range" min="0" max="3" step="1" value="2">
+          <div class="slider-ticks is-etna slider-ticks--edge-flush" data-for="etna-slider">
+            <button type="button" class="slider-tick-btn" data-index="0" style="left: 0%;">&lambda;=150</button>
+            <button type="button" class="slider-tick-btn" data-index="1" style="left: 33.3333%;">&lambda;=200</button>
+            <button type="button" class="slider-tick-btn is-active" data-index="2" style="left: 66.6667%;">&lambda;=250</button>
+            <button type="button" class="slider-tick-btn" data-index="3" style="left: 100%;">&lambda;=500</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Common Controls: Identity, Pose & Error Toggle -->
+      <div class="demo-common-controls">
+        <div class="demo-common-sliders">
+          <div class="demo-slider-block demo-identity-block">
+            <div class="slider-header">
+              <label class="label" for="identity-slider">Identity</label>
+              <span class="slider-value" id="identity-label">50002</span>
+            </div>
+            <input id="identity-slider" class="js-slider slider--classic" type="range" min="0" max="1" step="1" value="0">
+            <div class="slider-ticks slider-ticks--edge-flush" data-for="identity-slider">
+              <button type="button" class="slider-tick-btn is-active" data-index="0" style="left: 0%;">50002</button>
+              <button type="button" class="slider-tick-btn" data-index="1" style="left: 100%;">50021</button>
+            </div>
+          </div>
+
+          <div class="demo-slider-block">
+            <div class="slider-header">
+              <label class="label" for="pose-slider">Pose</label>
+              <span class="slider-value" id="pose-label">Pose 9 / 12 · Frame 0750</span>
+            </div>
+            <input id="pose-slider" class="js-slider slider--classic" type="range" min="0" max="11" step="1" value="8">
+            <div class="slider-ticks" data-for="pose-slider">
+              <button type="button" class="slider-tick-btn" data-index="0" style="left: 0%;">1</button>
+              <button type="button" class="slider-tick-btn" data-index="1" style="left: 9.0909%;">2</button>
+              <button type="button" class="slider-tick-btn" data-index="2" style="left: 18.1818%;">3</button>
+              <button type="button" class="slider-tick-btn" data-index="3" style="left: 27.2727%;">4</button>
+              <button type="button" class="slider-tick-btn" data-index="4" style="left: 36.3636%;">5</button>
+              <button type="button" class="slider-tick-btn" data-index="5" style="left: 45.4545%;">6</button>
+              <button type="button" class="slider-tick-btn" data-index="6" style="left: 54.5455%;">7</button>
+              <button type="button" class="slider-tick-btn" data-index="7" style="left: 63.6364%;">8</button>
+              <button type="button" class="slider-tick-btn is-active" data-index="8" style="left: 72.7273%;">9</button>
+              <button type="button" class="slider-tick-btn" data-index="9" style="left: 81.8182%;">10</button>
+              <button type="button" class="slider-tick-btn" data-index="10" style="left: 90.9091%;">11</button>
+              <button type="button" class="slider-tick-btn" data-index="11" style="left: 100%;">12</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-error-row">
+          <label class="checkbox demo-error-toggle" for="error-toggle">
+            <input id="error-toggle" type="checkbox">
+            <span>Show error heatmap</span>
+          </label>
+          <div class="error-legend" id="error-legend" aria-hidden="true">
+            <span class="error-legend-title">Surface error</span>
+            <div class="error-legend-scale">
+              <span class="error-legend-bar"></span>
+              <div class="error-legend-ticks">
+                <span style="left: 0%;">0</span>
+                <span style="left: 25%;">0.25</span>
+                <span style="left: 50%;">0.5</span>
+                <span style="left: 75%;">0.75</span>
+                <span style="left: 100%;">1</span>
+              </div>
+            </div>
+            <span class="error-legend-unit">cm</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -455,6 +611,210 @@
       setTimeout(() => { copyLabel.textContent = 'Copy'; }, 1800);
     });
   });
+})();
+</script>
+
+<script>
+(function () {
+  const FRAME_BASE = 'assets/img/demo';
+  const MAX_SIZE_KB = 450;
+
+  const IDENTITIES = [
+    { id: '50002', label: '50002' },
+    { id: '50021', label: '50021' }
+  ];
+
+  const FRAMES = [
+    '0000', '0060', '0090', '0120', '0150', '0210',
+    '0240', '0690', '0750', '0840', '0900', '1140'
+  ];
+
+  const PTQ_SETTINGS = [
+    { id: 'ptq-q10', badge: 'q = 10', shortLabel: '10-bit', bytes: 441134 },
+    { id: 'ptq-q9',  badge: 'q = 9',  shortLabel: '9-bit',  bytes: 349836 },
+    { id: 'ptq-q8',  badge: 'q = 8',  shortLabel: '8-bit',  bytes: 272835 },
+    { id: 'ptq-q7',  badge: 'q = 7',  shortLabel: '7-bit',  bytes: 203106 },
+    { id: 'ptq-q6',  badge: 'q = 6',  shortLabel: '6-bit',  bytes: 139658 }
+  ];
+
+  const ETNA_SETTINGS = [
+    { id: 'etna-lambda-150', badge: '\u03bb = 150', shortLabel: '\u03bb=150', bytes: 275189 },
+    { id: 'etna-lambda-200', badge: '\u03bb = 200', shortLabel: '\u03bb=200', bytes: 182951 },
+    { id: 'etna-lambda-250', badge: '\u03bb = 250', shortLabel: '\u03bb=250', bytes: 150291 },
+    { id: 'etna-lambda-500', badge: '\u03bb = 500', shortLabel: '\u03bb=500', bytes: 140269 }
+  ];
+
+  const ptqSlider = document.getElementById('ptq-slider');
+  const etnaSlider = document.getElementById('etna-slider');
+  const identitySlider = document.getElementById('identity-slider');
+  const poseSlider = document.getElementById('pose-slider');
+  const errorToggle = document.getElementById('error-toggle');
+
+  const ptqViewport = document.getElementById('ptq-viewport');
+  const etnaViewport = document.getElementById('etna-viewport');
+  const ptqImg = document.getElementById('ptq-img');
+  const etnaImg = document.getElementById('etna-img');
+
+  const ptqSizeReadout = document.getElementById('ptq-size-readout');
+  const etnaSizeReadout = document.getElementById('etna-size-readout');
+  const ptqThermoMeter = document.getElementById('ptq-thermo-meter');
+  const etnaThermoMeter = document.getElementById('etna-thermo-meter');
+  const ptqThermoFill = document.getElementById('ptq-thermo-fill');
+  const etnaThermoFill = document.getElementById('etna-thermo-fill');
+  const sizeDelta = document.getElementById('size-delta');
+
+  const identityLabel = document.getElementById('identity-label');
+  const poseLabel = document.getElementById('pose-label');
+  const errorLegend = document.getElementById('error-legend');
+
+  const reqIds = { ptq: 0, etna: 0 };
+  const preloaded = new Set();
+
+  function setSliderVars(el) {
+    const min = +el.min || 0;
+    const max = +el.max || 100;
+    const val = +el.value;
+    const pct = ((val - min) * 100) / (max - min || 1);
+    const steps = (max - min) || 1;
+    el.style.setProperty('--val', pct);
+    el.style.setProperty('--steps', steps);
+  }
+
+  function updateTickButtons(sliderEl) {
+    const group = document.querySelector(`.slider-ticks[data-for="${sliderEl.id}"]`);
+    if (!group) return;
+    const val = String(sliderEl.value);
+    group.querySelectorAll('.slider-tick-btn').forEach(btn => {
+      btn.classList.toggle('is-active', btn.dataset.index === val);
+    });
+  }
+
+  function loadImageSafe(imgEl, path, side) {
+    const currentAttr = imgEl.getAttribute('src');
+    if (currentAttr === path) return;
+    if (!currentAttr) {
+      imgEl.src = path;
+      return;
+    }
+    const id = ++reqIds[side];
+    const loader = new Image();
+    loader.onload = () => {
+      if (reqIds[side] === id) {
+        imgEl.src = path;
+      }
+    };
+    loader.src = path;
+  }
+
+  function preloadUrl(path) {
+    if (preloaded.has(path)) return;
+    preloaded.add(path);
+    const img = new Image();
+    img.src = path;
+  }
+
+  function preloadNeighborhood(identityId, frameIdx, ptqId, etnaId) {
+    const frameId = FRAMES[frameIdx];
+    PTQ_SETTINGS.forEach(s => preloadUrl(`${FRAME_BASE}/${identityId}/${s.id}/${frameId}.png`));
+    ETNA_SETTINGS.forEach(s => preloadUrl(`${FRAME_BASE}/${identityId}/${s.id}/${frameId}.png`));
+    [frameIdx - 1, frameIdx + 1].forEach(adj => {
+      if (adj >= 0 && adj < FRAMES.length) {
+        const adjFrame = FRAMES[adj];
+        preloadUrl(`${FRAME_BASE}/${identityId}/${ptqId}/${adjFrame}.png`);
+        preloadUrl(`${FRAME_BASE}/${identityId}/${etnaId}/${adjFrame}.png`);
+      }
+    });
+  }
+
+  function formatKb(bytes) {
+    return (bytes / 1000).toFixed(1);
+  }
+
+  function updateDemo() {
+    const ptqIdx = parseInt(ptqSlider.value, 10);
+    const etnaIdx = parseInt(etnaSlider.value, 10);
+    const idIdx = parseInt(identitySlider.value, 10);
+    const poseIdx = parseInt(poseSlider.value, 10);
+    const showError = errorToggle.checked;
+
+    const ptq = PTQ_SETTINGS[ptqIdx];
+    const etna = ETNA_SETTINGS[etnaIdx];
+    const identity = IDENTITIES[idIdx];
+    const frameId = FRAMES[poseIdx];
+
+    [ptqSlider, etnaSlider, identitySlider, poseSlider].forEach(el => {
+      setSliderVars(el);
+      updateTickButtons(el);
+    });
+
+    const ptqPath = `${FRAME_BASE}/${identity.id}/${ptq.id}/${frameId}.png`;
+    const etnaPath = `${FRAME_BASE}/${identity.id}/${etna.id}/${frameId}.png`;
+    const modeLabel = showError ? 'error heatmap' : 'mesh render';
+
+    loadImageSafe(ptqImg, ptqPath, 'ptq');
+    loadImageSafe(etnaImg, etnaPath, 'etna');
+    ptqImg.alt = `PTQ (${ptq.shortLabel}) ${modeLabel} for identity ${identity.label}, frame ${frameId}`;
+    etnaImg.alt = `ETNA (${etna.shortLabel}) ${modeLabel} for identity ${identity.label}, frame ${frameId}`;
+
+    ptqViewport.classList.toggle('is-error', showError);
+    etnaViewport.classList.toggle('is-error', showError);
+    errorLegend.classList.toggle('is-visible', showError);
+
+    const ptqKb = ptq.bytes / 1000;
+    const etnaKb = etna.bytes / 1000;
+    const ptqKbStr = formatKb(ptq.bytes);
+    const etnaKbStr = formatKb(etna.bytes);
+
+    ptqSizeReadout.textContent = `${ptqKbStr} kB`;
+    etnaSizeReadout.textContent = `${etnaKbStr} kB`;
+
+    const ptqPct = Math.min(100, Math.max(0, (ptqKb / MAX_SIZE_KB) * 100));
+    const etnaPct = Math.min(100, Math.max(0, (etnaKb / MAX_SIZE_KB) * 100));
+    ptqThermoFill.style.height = `${ptqPct.toFixed(2)}%`;
+    etnaThermoFill.style.height = `${etnaPct.toFixed(2)}%`;
+
+    ptqThermoMeter.setAttribute('aria-valuenow', ptqKbStr);
+    ptqThermoMeter.setAttribute('aria-valuetext', `${ptqKbStr} kB`);
+    etnaThermoMeter.setAttribute('aria-valuenow', etnaKbStr);
+    etnaThermoMeter.setAttribute('aria-valuetext', `${etnaKbStr} kB`);
+
+    const ratioDiff = Math.abs(ptq.bytes - etna.bytes) / Math.max(ptq.bytes, etna.bytes);
+    sizeDelta.classList.remove('is-etna-smaller', 'is-ptq-smaller');
+    if (ratioDiff < 0.02) {
+      sizeDelta.textContent = '\u2248 Same size';
+    } else if (etna.bytes < ptq.bytes) {
+      const pctSmaller = Math.round(((ptq.bytes - etna.bytes) / ptq.bytes) * 100);
+      sizeDelta.textContent = `ETNA ${pctSmaller}% smaller`;
+      sizeDelta.classList.add('is-etna-smaller');
+    } else {
+      const pctSmaller = Math.round(((etna.bytes - ptq.bytes) / etna.bytes) * 100);
+      sizeDelta.textContent = `PTQ ${pctSmaller}% smaller`;
+      sizeDelta.classList.add('is-ptq-smaller');
+    }
+
+    identityLabel.textContent = identity.label;
+    poseLabel.textContent = `Pose ${poseIdx + 1} / ${FRAMES.length} \u00b7 Frame ${frameId}`;
+
+    preloadNeighborhood(identity.id, poseIdx, ptq.id, etna.id);
+  }
+
+  [ptqSlider, etnaSlider, identitySlider, poseSlider].forEach(el => {
+    el.addEventListener('input', updateDemo);
+  });
+  errorToggle.addEventListener('change', updateDemo);
+
+  document.querySelectorAll('.slider-ticks[data-for]').forEach(group => {
+    const target = document.getElementById(group.dataset.for);
+    if (!target) return;
+    group.querySelectorAll('.slider-tick-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        target.value = btn.dataset.index;
+        updateDemo();
+      });
+    });
+  });
+
+  updateDemo();
 })();
 </script>
 </body>
